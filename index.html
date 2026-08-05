@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IP Tracker — IP Lookup Tool</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">
+      <img src="assets/logo.png" alt="IP Tracker logo" class="logo-img">
+    </div>
+    <nav class="topnav">
+      <a href="#lookup">IP Lookup</a>
+      <a href="#location">Location Map</a>
+      <a href="#details">Details</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero-box" id="lookup">
+    <p class="hero-label">Your IP Address Is:</p>
+    <div class="ip-row">
+      <div class="ip-display" id="ipv4-readout">Looking up…</div>
+      <button id="copy-btn" class="copy-btn" aria-label="Copy IP address" title="Copy IP address">
+        <svg viewBox="0 0 24 24" fill="none" class="copy-icon"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span>Copy</span>
+      </button>
+    </div>
+    <p class="hero-meta" id="location-line">Resolving location…</p>
+  </section>
+
+  <section class="panel" id="details">
+    <div class="panel-title">
+      <h2>IP Address Details</h2>
+      <p>Information associated with your public IP address, provided by <a href="https://ipwho.is" target="_blank" rel="noopener">ipwho.is</a>.</p>
+    </div>
+    <table class="info-table">
+      <tbody>
+        <tr>
+          <th>IPv4 Address</th>
+          <td><span class="copy-cell"><span id="table-ipv4">—</span><button class="copy-cell-btn" data-copy-target="table-ipv4">Copy</button></span></td>
+        </tr>
+        <tr>
+          <th>IPv6 Address</th>
+          <td><span class="copy-cell"><span id="ipv6-value">Checking…</span><button class="copy-cell-btn" data-copy-target="ipv6-value">Copy</button></span></td>
+        </tr>
+        <tr>
+          <th>ISP / Network</th>
+          <td id="isp-value">Checking…</td>
+        </tr>
+        <tr>
+          <th>City</th>
+          <td id="city-value">Checking…</td>
+        </tr>
+        <tr>
+          <th>Region / State</th>
+          <td id="region-value">Checking…</td>
+        </tr>
+        <tr>
+          <th>Country</th>
+          <td id="country-value">Checking…</td>
+        </tr>
+        <tr>
+          <th>Country Code</th>
+          <td id="cc-value">Checking…</td>
+        </tr>
+        <tr>
+          <th>Browser / User Agent</th>
+          <td class="muted" id="ua-value">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" id="location">
+    <div class="panel-title panel-title-row">
+      <div>
+        <h2>IP Address Location Map</h2>
+        <p>Approximate location based on your IP address. Not a precise or real-time position.</p>
+      </div>
+      <button id="locate-btn">Show Precise Location</button>
+    </div>
+    <div id="map"></div>
+    <div class="map-legend">
+      <span class="legend-item"><span class="dot dot-ip"></span>IP-based (approximate)</span>
+      <span class="legend-item" id="legend-precise" style="display:none;"><span class="dot dot-precise"></span>Device (precise)</span>
+    </div>
+    <p class="geo-result" id="geo-result"></p>
+  </section>
+
+  <p class="disclaimer">
+    Location data is estimated from your IP address using a third-party geolocation database and may not reflect your exact physical location. Accuracy varies by region and network provider.
+  </p>
+
+</main>
+
+<footer class="sitefooter">
+  <p>IP Tracker · IPv4, location &amp; network data via <a href="https://ipwho.is" target="_blank" rel="noopener">ipwho.is</a> · IPv6 via <a href="https://www.ipify.org" target="_blank" rel="noopener">ipify</a> · Map tiles &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
