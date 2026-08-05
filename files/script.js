@@ -73,7 +73,7 @@ async function loadIPv4AndLocation() {
     }
   } catch (err) {
     try {
-      const fallback = await fetchJSON('https://api.ipify.org?format=json');
+      const fallback = await fetchJSON('https://api64.ipify.org?format=json');
       revealText(document.getElementById('ipv4-readout'), fallback.ip || 'unavailable');
       document.getElementById('table-ipv4').textContent = fallback.ip || 'unavailable';
     } catch (e) {
